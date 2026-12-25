@@ -3,58 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>手写汉字识别 · 拼音 · 释义 · 组词</title>
+  <title>手写汉字识别 · Handwriting Hanzi OCR</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>手写汉字识别助手</h1>
-      <p class="subtitle">支持手写板书写或上传图片，识别汉字并查看拼音、释义与组词</p>
+      <h1>手写汉字识别助手 · Hanzi OCR</h1>
+      <p class="subtitle">手写或上传图片识别汉字，直达英汉词典 · Draw or upload an image to recognize Chinese characters</p>
     </header>
 
     <main class="workspace">
       <section class="input-panel">
         <div class="tabs">
-          <button class="tab active" data-mode="draw">手写板</button>
-          <button class="tab" data-mode="upload">上传图片</button>
+          <button class="tab active" data-mode="draw">手写板 / Draw</button>
+          <button class="tab" data-mode="upload">上传图片 / Upload</button>
         </div>
 
         <div id="draw-area" class="panel-body">
           <canvas id="canvas" width="360" height="360"></canvas>
           <div class="controls">
-            <button id="clear-btn" class="btn secondary">清空画布</button>
-            <button id="recognize-draw-btn" class="btn primary">识别手写</button>
+            <button id="clear-btn" class="btn secondary">清空 / Clear</button>
+            <button id="recognize-draw-btn" class="btn primary">识别手写 / Recognize</button>
           </div>
         </div>
 
         <div id="upload-area" class="panel-body hidden">
           <label class="upload-box" for="file-input">
             <input type="file" id="file-input" accept="image/*" hidden>
-            <span id="upload-label">点击或拖拽上传包含手写汉字的图片</span>
-            <img id="preview-img" class="hidden" alt="预览图片">
+            <span id="upload-label">点击或拖拽上传图片 / Click or drop an image</span>
+            <img id="preview-img" class="hidden" alt="Preview">
           </label>
           <div class="controls">
-            <button id="recognize-img-btn" class="btn primary" disabled>识别图片</button>
+            <button id="recognize-img-btn" class="btn primary" disabled>识别图片 / Recognize Image</button>
           </div>
         </div>
 
-        <div id="status" class="status">准备就绪（首次识别需加载中文语言包，请稍候）</div>
+        <div id="status" class="status">准备就绪 / Ready</div>
       </section>
 
       <section class="result-panel">
-        <h2>识别结果</h2>
+        <h2>识别结果 · Results</h2>
         <div id="recognized-chars" class="char-chips">
-          <span class="placeholder">识别后的汉字将显示在这里，点击任意汉字查看详情</span>
+          <span class="placeholder">识别后的汉字将显示在这里 / Recognized characters will appear here</span>
         </div>
 
         <div id="detail-card" class="detail-card hidden">
           <div class="detail-header">
             <span id="detail-char" class="big-char">字</span>
             <div class="dict-links">
-              <a id="mdbg-link" href="#" target="_blank" rel="noopener" class="ext-link">在 MDBG 英汉词典中查看 →</a>
-              <a id="zdic-link" href="#" target="_blank" rel="noopener" class="ext-link">在 YellowBridge 英汉词典中查看 →</a>
+              <a id="mdbg-link" href="#" target="_blank" rel="noopener" class="ext-link">MDBG 英汉词典 / MDBG Dictionary →</a>
+              <a id="zdic-link" href="#" target="_blank" rel="noopener" class="ext-link">YellowBridge 英汉词典 / YellowBridge →</a>
             </div>
           </div>
         </div>
@@ -62,7 +62,7 @@
     </main>
 
     <footer>
-      <p>纯前端静态应用 · 基于 Tesseract.js · 可直接托管于 GitHub Pages</p>
+      <p>纯前端静态应用 · Static Web App on GitHub Pages</p>
     </footer>
   </div>
 

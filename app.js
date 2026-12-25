@@ -125,10 +125,10 @@ fileInput.addEventListener("change", (e) => {
 // 专用于手写轨迹的高准确率识别（Google Input Tools 手写接口，失败时自动降级到 Tesseract）
 async function recognizeHandwritingStrokes() {
   if (strokes.length === 0) {
-    statusEl.textContent = "请先在手写板上写字。";
+    statusEl.textContent = "请先在手写板上写字 / Please draw a character first.";
     return;
   }
-  statusEl.textContent = "正在识别手写轨迹...";
+  statusEl.textContent = "正在识别手写轨迹... / Recognizing handwriting...";
   try {
     const res = await fetch("https://inputtools.google.com/request?itc=zh-t-i0-handwrit&app=demopage", {
       method: "POST",
@@ -150,7 +150,7 @@ async function recognizeHandwritingStrokes() {
         .split("");
       const unique = [...new Set(candidates)].slice(0, 8);
       if (unique.length > 0) {
-        statusEl.textContent = `手写识别完成，共找到 ${unique.length} 个候选字（点击切换）：`;
+        statusEl.textContent = `识别完成，共 ${unique.length} 个候选字 / Found ${unique.length} candidates:`;
         renderChars(unique);
         return;
       }
@@ -164,28 +164,28 @@ async function recognizeHandwritingStrokes() {
 
 // OCR 识别核心函数（用于图片上传或手写降级）
 async function runOCR(imageSource, singleChar = false) {
-  statusEl.textContent = "正在识别中（首次运行需下载中文模型，请稍候）...";
+  statusEl.textContent = "正在识别中... / Recognizing...";
   try {
     const result = await Tesseract.recognize(imageSource, "chi_sim", {
       tessedit_pageseg_mode: singleChar ? "10" : "3",
       logger: (m) => {
         if (m.status === "recognizing text") {
-          statusEl.textContent = `识别进度：${Math.round(m.progress * 100)}%`;
+          statusEl.textContent = `识别进度 / Progress: ${Math.round(m.progress * 100)}%`;
         }
       }
     });
     const text = result.data.text.replace(/[^\u4e00-\u9fa5]/g, "");
     if (!text) {
-      statusEl.textContent = "未识别到汉字，请写得更清晰或更换图片重试。";
-      charsEl.innerHTML = '<span class="placeholder">未识别到有效汉字</span>';
+      statusEl.textContent = "未识别到汉字，请重试 / No characters found, please try again.";
+      charsEl.innerHTML = '<span class="placeholder">未识别到有效汉字 / No characters found</span>';
       detailCard.classList.add("hidden");
       return;
     }
-    statusEl.textContent = `识别完成，共识别到 ${text.length} 个汉字。`;
+    statusEl.textContent = `识别完成，共 ${text.length} 个汉字 / Recognized ${text.length} characters.`;
     renderChars([...new Set(text.split(""))]);
   } catch (err) {
     console.error(err);
-    statusEl.textContent = "识别出错，请检查网络连接后重试。";
+    statusEl.textContent = "识别出错，请检查网络 / Recognition error, please check network.";
   }
 }
 
